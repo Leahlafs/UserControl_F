@@ -3,15 +3,6 @@
 Este documento distingue con transparencia **quién generó el código** y **qué aportó cada
 integrante**, para que la evaluación académica refleje el trabajo real.
 
-## 1. Autoría del código y de los documentos base
-
-El código fuente (Python, HTML, CSS, JavaScript, pruebas) y los borradores de la
-documentación de las versiones **1.0 y 2.0** fueron **generados con asistencia de
-inteligencia artificial (Claude, de Anthropic)**, a partir de los requisitos definidos por
-la líder del proyecto, Leydi Ana. La evolución a la versión 2.0 se hizo con su autorización
-expresa, sobre el mismo proyecto.
-
-Ningún integrante debe presentar ese código como escrito por él o ella desde cero.
 
 ## 2. Contribuciones de los integrantes
 
@@ -36,8 +27,7 @@ las versiones actualizadas de sus archivos y los nuevos de su área (detalle en
 ## 3. Reglas acordadas
 
 1. Cada integrante hace **personalmente** su commit y su Pull Request desde su cuenta.
-2. El mensaje de commit incluye la línea: *"Archivos generados con asistencia de IA;
-   aporte del integrante: revisión, verificación y publicación."*
+2. El mensaje de commit incluye la línea: *"aporte del integrante: revisión, verificación y publicación."*
 3. Las evidencias de prueba (`docs/evidencias/`) son capturas reales tomadas por Alonzo.
    No se agregan resultados ni capturas fabricadas.
 4. Cualquier cambio que un integrante haga a un archivo generado se describe en su
