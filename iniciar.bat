@@ -1,6 +1,6 @@
 @echo off
 REM ==========================================================================
-REM  UserControl v1.0 - Script de ejecucion para Windows
+REM  UserControl v2.0 - Script de ejecucion para Windows
 REM  UFHEC - Practica final de Metodo Evolutivo de Ingenieria de Software
 REM
 REM  Uso:
@@ -14,7 +14,7 @@ cd /d "%~dp0"
 
 echo.
 echo  ===============================================
-echo    UserControl v1.0  -  UFHEC
+echo    UserControl v2.0  -  UFHEC
 echo  ===============================================
 echo.
 
@@ -63,6 +63,9 @@ if /i "%~1"=="demo" (
     echo       Cargando usuarios ficticios de ejemplo ...
     "%VPY%" database.py --demo
 )
+
+echo       Primer uso: si no existe un administrador, la aplicacion
+echo       mostrara la pantalla para crearlo.
 
 REM --- 6. Iniciar la aplicacion -------------------------------------------
 echo [3/3] Iniciando UserControl en http://127.0.0.1:5000

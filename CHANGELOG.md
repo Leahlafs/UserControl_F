@@ -3,14 +3,46 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 [versionado semántico](https://semver.org/lang/es/).
 
-## [Sin publicar]
+## [2.0.0] - 2026-12-07
 
-### Planificado para 2.0.0 (pendiente de autorización de la líder del proyecto)
-- Corrección de BUG-001, BUG-002 y BUG-003.
-- Inicio y cierre de sesión.
-- Edición, eliminación y búsqueda de usuarios.
-- Roles y permisos; activación y desactivación de usuarios.
-- Dashboard mejorado.
+Versión desarrollada con la autorización de la líder del proyecto, sobre la misma base de
+código de la versión 1.0.
+
+### Corregido
+- **BUG-001**: ya no se permiten correos duplicados. La comparación no distingue mayúsculas,
+  aplica también al editar y la base de datos tiene un índice único.
+- **BUG-002**: se valida el formato del correo electrónico en el servidor y en el navegador.
+- **BUG-003**: la contraseña debe tener al menos 8 caracteres.
+
+### Agregado
+- Inicio y cierre de sesión con sesiones firmadas (duración de 8 horas).
+- Configuración inicial: si no hay administradores, se solicita crear el primero.
+- Edición de usuarios (datos, rol y contraseña opcional).
+- Eliminación de usuarios con diálogo de confirmación.
+- Búsqueda por nombre, correo o teléfono y filtros por rol y estado.
+- Roles y permisos: Administrador (sistema), Supervisor y Consultor, roles personalizados
+  y edición de permisos por rol.
+- Activación y desactivación de usuarios; las cuentas inactivas no pueden iniciar sesión
+  y su sesión abierta se cierra.
+- Dashboard mejorado: activos, inactivos, accesos del día, distribución por rol, últimos
+  accesos y aviso de correos duplicados heredados de la v1.0.
+- Protección CSRF en todos los formularios.
+- Páginas de error 400, 403 y 404.
+- Migración automática de bases de datos de la v1.0 (los usuarios existentes pasan a
+  Consultor y quedan activos).
+- Pruebas automatizadas de autenticación, gestión de usuarios, roles, búsqueda y migración.
+
+### Cambiado
+- El registro de usuarios pasa a `/usuarios/nuevo` y requiere el permiso `usuarios.crear`
+  (`/registro` redirige a la nueva ruta).
+- Las pruebas de BUG-001 a BUG-003 ya no están marcadas como `xfail`: deben pasar.
+- `database.py --demo` ya no duplica usuarios si se ejecuta varias veces e incluye un
+  administrador de demostración.
+- La clave de sesión se guarda en `instance/secret_key` (excluida de Git) para que las
+  sesiones sobrevivan a un reinicio.
+
+### Eliminado
+- Plantillas `registro.html` y `404.html` (reemplazadas por `usuario_form.html` y `error.html`).
 
 ## [1.0.0] - 2026-12-07
 
