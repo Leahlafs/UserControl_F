@@ -61,7 +61,7 @@ Copy-Item "$ORIGEN\app.py", "$ORIGEN\database.py" -Destination .
 git status
 git add app.py database.py
 git diff --cached --stat
-git commit -m "feat(backend): agregar aplicación Flask y capa de datos SQLite" -m "Archivos generados con asistencia de IA (Claude). Aporte de Oscar: revisión de la lógica del servidor y la base de datos, verificación y publicación."
+git commit -m "feat(backend): agregar aplicación Flask y capa de datos SQLite" -m "Aporte de Oscar: revisión de la lógica del servidor y la base de datos, verificación y publicación."
 git push -u origin feature/backend
 ```
 
