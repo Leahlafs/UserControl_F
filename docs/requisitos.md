@@ -9,7 +9,7 @@
 | Responsable de publicación | Dionis Ozuna (rama `docs/requisitos`) |
 | Líder del proyecto | Leydi Ana |
 
-> Documento redactado con asistencia de IA. Dionis Ozuna es responsable de revisarlo,
+> Dionis Ozuna es responsable de revisarlo,
 > validarlo con el equipo y publicarlo en su rama.
 
 ---
@@ -191,7 +191,5 @@ Los resultados obtenidos fueron satisfactorios para
 los casos evaluados. Esta revisión no sustituye la
 validación individual de todos los requisitos.
 
-La documentación original y la organización de esta
-aportación cuentan con asistencia de inteligencia
-artificial. Las pruebas fueron ejecutadas por
+Las pruebas fueron ejecutadas por
 Dionis Ozuna en su entorno local.
