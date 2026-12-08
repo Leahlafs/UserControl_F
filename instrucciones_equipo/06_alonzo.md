@@ -81,7 +81,7 @@ Copy-Item "$ORIGEN\docs\evidencias\*" -Destination docs\evidencias\ -Recurse
 git status
 git add tests pytest.ini docs/plan_pruebas.md docs/errores.md docs/evidencias
 git diff --cached --stat
-git commit -m "test: agregar pruebas automatizadas, plan de pruebas y registro de errores" -m "Pruebas y plantillas generadas con asistencia de IA (Claude). Aporte de Alonzo: ejecución de las pruebas, evidencias propias y registro de resultados."
+git commit -m "test: agregar pruebas automatizadas, plan de pruebas y registro de errores" -m "Pruebas Aporte de Alonzo: ejecución de las pruebas, evidencias propias y registro de resultados."
 git push -u origin test/validacion
 ```
 
