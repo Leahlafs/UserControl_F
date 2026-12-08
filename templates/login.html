@@ -1,0 +1,41 @@
+{% extends "auth_base.html" %}
+{% from "macros.html" import icon, csrf_field %}
+
+{% block titulo %}Iniciar sesión{% endblock %}
+
+{% block contenido %}
+<header class="auth__header">
+  <h1 class="auth__title">Iniciar sesión</h1>
+  <p class="auth__subtitle">Ingrese con su correo y contraseña.</p>
+</header>
+
+<form method="post" action="{{ url_for('login') }}" class="form" data-validate novalidate>
+  {{ csrf_field() }}
+  {% if destino %}<input type="hidden" name="next" value="{{ destino }}">{% endif %}
+
+  <div class="field">
+    <label for="correo">Correo electrónico</label>
+    <div class="input-icon">
+      {{ icon("mail") }}
+      <input type="email" id="correo" name="correo" value="{{ correo }}" placeholder="usuario@example.com"
+             autocomplete="username" autofocus data-required data-label="El correo electrónico">
+    </div>
+    <p class="field-error" data-error-for="correo" hidden>{{ icon("alert") }}<span></span></p>
+  </div>
+
+  <div class="field">
+    <label for="password">Contraseña</label>
+    <div class="input-icon input-icon--action">
+      {{ icon("lock") }}
+      <input type="password" id="password" name="password" placeholder="Su contraseña"
+             autocomplete="current-password" data-required data-label="La contraseña">
+      <button type="button" class="input-action" data-toggle-password="password" aria-label="Mostrar contraseña">
+        {{ icon("eye", "icon-show") }}{{ icon("eye-off", "icon-hide") }}
+      </button>
+    </div>
+    <p class="field-error" data-error-for="password" hidden>{{ icon("alert") }}<span></span></p>
+  </div>
+
+  <button type="submit" class="btn btn--primary btn--block">{{ icon("log-in") }} Entrar</button>
+</form>
+{% endblock %}

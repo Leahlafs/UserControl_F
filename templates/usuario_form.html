@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon, campo_error, csrf_field, badge_rol, badge_estado %}
+{% set editando = modo == "editar" %}
+
+{% block titulo %}{{ "Editar usuario" if editando else "Nuevo usuario" }}{% endblock %}
+{% block migas %}Usuarios / {{ "Editar" if editando else "Nuevo" }}{% endblock %}
+{% block encabezado %}{{ "Editar usuario" if editando else "Nuevo usuario" }}{% endblock %}
+
+{% block contenido %}
+<div class="form-layout">
+  <section class="card animate-in">
+    <header class="card__header">
+      <div>
+        <h2 class="card__title">{{ "Datos de " ~ usuario.nombre if editando else "Datos del nuevo usuario" }}</h2>
+        <p class="card__subtitle">Los campos marcados con <span class="required">*</span> son obligatorios.</p>
+      </div>
+      {% if editando %}{{ badge_estado(usuario.activo) }}{% endif %}
+    </header>
+
+    <form method="post"
+          action="{{ url_for('usuario_editar', usuario_id=usuario.id) if editando else url_for('usuario_nuevo') }}"
+          class="form" data-validate novalidate autocomplete="off">
+      {{ csrf_field() }}
+      <div class="form__grid">
+        <div class="field field--full {% if errores.nombre %}has-error{% endif %}">
+          <label for="nombre">Nombre completo <span class="required">*</span></label>
+          <div class="input-icon">{{ icon("user") }}
+            <input type="text" id="nombre" name="nombre" value="{{ datos.get('nombre', '') or '' }}"
+                   placeholder="Ej.: Juan Pérez (dato ficticio)" maxlength="100" data-required data-label="El nombre completo">
+          </div>
+          {{ campo_error(errores, "nombre") }}
+        </div>
+
+        <div class="field {% if errores.correo %}has-error{% endif %}">
+          <label for="correo">Correo electrónico <span class="required">*</span></label>
+          <div class="input-icon">{{ icon("mail") }}
+            <input type="email" id="correo" name="correo" value="{{ datos.get('correo', '') or '' }}"
+                   placeholder="usuario@example.com" maxlength="150" data-required data-email data-label="El correo electrónico">
+          </div>
+          {{ campo_error(errores, "correo") }}
+        </div>
+
+        <div class="field {% if errores.telefono %}has-error{% endif %}">
+          <label for="telefono">Teléfono <span class="optional">(opcional)</span></label>
+          <div class="input-icon">{{ icon("phone") }}
+            <input type="tel" id="telefono" name="telefono" value="{{ datos.get('telefono', '') or '' }}"
+                   placeholder="809-555-0000" maxlength="20">
+          </div>
+          {{ campo_error(errores, "telefono") }}
+        </div>
+
+        <div class="field field--full {% if errores.rol_id %}has-error{% endif %}">
+          <label for="rol_id">Rol</label>
+          {% if puede('roles.gestionar') %}
+            <div class="input-icon">{{ icon("shield") }}
+              <select id="rol_id" name="rol_id" class="select select--field">
+                {% for r in roles %}
+                  <option value="{{ r.id }}" {% if (datos.get('rol_id')|string) == (r.id|string) %}selected{% endif %}>{{ r.nombre }} — {{ r.descripcion }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          {% else %}
+            <p class="field-static">
+              {% if editando %}{{ badge_rol(usuario.rol) }}{% else %}{{ badge_rol("Consultor") }}{% endif %}
+              <span class="muted">Solo un administrador puede asignar roles.</span>
+            </p>
+          {% endif %}
+          {{ campo_error(errores, "rol_id") }}
+        </div>
+
+        <div class="field {% if errores.password %}has-error{% endif %}">
+          <label for="password">{{ "Nueva contraseña" if editando else "Contraseña" }}
+            {% if editando %}<span class="optional">(dejar vacío para no cambiarla)</span>{% else %}<span class="required">*</span>{% endif %}
+          </label>
+          <div class="input-icon input-icon--action">{{ icon("lock") }}
+            <input type="password" id="password" name="password" placeholder="Mínimo {{ min_password }} caracteres"
+                   autocomplete="new-password" {% if not editando %}data-required{% endif %}
+                   data-minlength="{{ min_password }}" data-label="La contraseña" data-strength-source>
+            <button type="button" class="input-action" data-toggle-password="password" aria-label="Mostrar contraseña">
+              {{ icon("eye", "icon-show") }}{{ icon("eye-off", "icon-hide") }}
+            </button>
+          </div>
+          <div class="strength" data-strength aria-live="polite">
+            <div class="strength__bar"><span></span></div>
+            <span class="strength__text">Seguridad de la contraseña</span>
+          </div>
+          {{ campo_error(errores, "password") }}
+        </div>
+
+        <div class="field {% if errores.confirmar_password %}has-error{% endif %}">
+          <label for="confirmar_password">Confirmar contraseña {% if not editando %}<span class="required">*</span>{% endif %}</label>
+          <div class="input-icon input-icon--action">{{ icon("lock") }}
+            <input type="password" id="confirmar_password" name="confirmar_password" placeholder="Repita la contraseña"
+                   autocomplete="new-password" {% if not editando %}data-required{% endif %}
+                   data-label="La confirmación de la contraseña" data-match="password">
+            <button type="button" class="input-action" data-toggle-password="confirmar_password" aria-label="Mostrar contraseña">
+              {{ icon("eye", "icon-show") }}{{ icon("eye-off", "icon-hide") }}
+            </button>
+          </div>
+          {{ campo_error(errores, "confirmar_password") }}
+        </div>
+      </div>
+
+      <div class="form__actions">
+        <a href="{{ url_for('usuarios') }}" class="btn btn--secondary">Cancelar</a>
+        {% if not editando %}<button type="reset" class="btn btn--secondary">Limpiar</button>{% endif %}
+        <button type="submit" class="btn btn--primary">
+          {{ icon("check" if editando else "user-plus") }} {{ "Guardar cambios" if editando else "Registrar usuario" }}
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <aside class="side-panel">
+    <article class="card card--accent animate-in" style="--delay: .1s">
+      <div class="card__icon">{{ icon("shield") }}</div>
+      <h3 class="card__title">Reglas de validación</h3>
+      <ul class="tips tips--light">
+        <li>{{ icon("check") }}<span>El correo debe tener un formato válido (<code>nombre@dominio.com</code>).</span></li>
+        <li>{{ icon("check") }}<span>Cada correo solo puede registrarse una vez.</span></li>
+        <li>{{ icon("check") }}<span>La contraseña debe tener al menos <strong>{{ min_password }} caracteres</strong>.</span></li>
+        <li>{{ icon("check") }}<span>Las contraseñas se guardan como hash.</span></li>
+      </ul>
+    </article>
+    {% if editando %}
+    <article class="card animate-in" style="--delay: .15s">
+      <div class="card__icon card__icon--soft">{{ icon("info") }}</div>
+      <h3 class="card__title">Información de la cuenta</h3>
+      <dl class="meta-list">
+        <div><dt>ID</dt><dd>#{{ usuario.id }}</dd></div>
+        <div><dt>Registrado</dt><dd>{{ usuario.fecha_registro }}</dd></div>
+        <div><dt>Última actualización</dt><dd>{{ usuario.fecha_actualizacion or "—" }}</dd></div>
+        <div><dt>Último acceso</dt><dd>{{ usuario.ultimo_acceso or "Nunca" }}</dd></div>
+      </dl>
+    </article>
+    {% else %}
+    <article class="card animate-in" style="--delay: .15s">
+      <div class="card__icon card__icon--soft">{{ icon("info") }}</div>
+      <h3 class="card__title">Recomendaciones</h3>
+      <ul class="tips">
+        <li>{{ icon("check") }}<span>Utilice únicamente <strong>datos ficticios</strong>.</span></li>
+        <li>{{ icon("check") }}<span>Use correos del dominio de pruebas <code>example.com</code>.</span></li>
+        <li>{{ icon("check") }}<span>El teléfono es opcional.</span></li>
+      </ul>
+    </article>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

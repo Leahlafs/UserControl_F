@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon, campo_error, csrf_field, badge_rol %}
+
+{% block titulo %}Roles y permisos{% endblock %}
+{% block migas %}Administración / Roles{% endblock %}
+{% block encabezado %}Roles y permisos{% endblock %}
+
+{% block contenido %}
+<section class="card card--note animate-in">
+  <div class="card__icon card__icon--soft">{{ icon("info") }}</div>
+  <div>
+    <h2 class="card__title">¿Cómo funcionan los permisos?</h2>
+    <p class="card__text">
+      Cada usuario tiene un rol y cada rol agrupa permisos. Los cambios se aplican de inmediato a todos los
+      usuarios del rol. El rol <strong>Administrador</strong> es del sistema: conserva siempre todos los permisos
+      y no puede eliminarse. Para asignar un rol a un usuario, edite al usuario.
+    </p>
+  </div>
+</section>
+
+<section class="roles-grid">
+  {% for rol in roles %}
+    <article class="card role-card animate-in" style="--delay: {{ loop.index0 * 0.05 }}s">
+      <header class="card__header">
+        <div>
+          <h3 class="card__title">{{ badge_rol(rol.nombre) }}</h3>
+          <p class="card__subtitle">{{ rol.descripcion or "Sin descripción" }}</p>
+        </div>
+        <span class="chip">{{ icon("users") }} {{ rol.usuarios }}</span>
+      </header>
+
+      <form method="post" action="{{ url_for('rol_permisos', rol_id=rol.id) }}">
+        {{ csrf_field() }}
+        <fieldset class="perm-list" {% if rol.es_sistema %}disabled{% endif %}>
+          <legend class="sr-only">Permisos de {{ rol.nombre }}</legend>
+          {% for p in permisos %}
+            <label class="switch">
+              <input type="checkbox" name="permisos" value="{{ p.codigo }}" {% if p.codigo in rol.permisos %}checked{% endif %}>
+              <span class="switch__track" aria-hidden="true"></span>
+              <span class="switch__text">{{ p.descripcion }}<code>{{ p.codigo }}</code></span>
+            </label>
+          {% endfor %}
+        </fieldset>
+        <div class="role-card__actions">
+          {% if rol.es_sistema %}
+            <span class="muted">{{ icon("lock") }} Rol del sistema</span>
+          {% else %}
+            <button type="submit" class="btn btn--primary btn--sm">{{ icon("check") }} Guardar permisos</button>
+          {% endif %}
+        </div>
+      </form>
+
+      {% if not rol.es_sistema %}
+        <form method="post" action="{{ url_for('rol_eliminar', rol_id=rol.id) }}" class="role-card__delete"
+              data-confirm="¿Eliminar el rol «{{ rol.nombre }}»?" data-confirm-label="Eliminar">
+          {{ csrf_field() }}
+          <button type="submit" class="btn btn--ghost btn--sm btn--ghost-danger" {% if rol.usuarios %}disabled title="Tiene usuarios asignados"{% endif %}>
+            {{ icon("trash") }} Eliminar rol
+          </button>
+        </form>
+      {% endif %}
+    </article>
+  {% endfor %}
+
+  <article class="card role-card role-card--new animate-in">
+    <header class="card__header">
+      <div>
+        <h3 class="card__title">{{ icon("plus") }} Nuevo rol</h3>
+        <p class="card__subtitle">Defina un rol personalizado</p>
+      </div>
+    </header>
+    <form method="post" action="{{ url_for('roles') }}" class="form" data-validate novalidate>
+      {{ csrf_field() }}
+      <div class="field {% if errores.nombre %}has-error{% endif %}">
+        <label for="rol-nombre">Nombre <span class="required">*</span></label>
+        <div class="input-icon">{{ icon("shield") }}
+          <input type="text" id="rol-nombre" name="nombre" maxlength="40" value="{{ datos.get('nombre', '') }}"
+                 placeholder="Ej.: Auditor" data-required data-label="El nombre del rol">
+        </div>
+        {{ campo_error(errores, "nombre") }}
+      </div>
+      <div class="field">
+        <label for="rol-descripcion">Descripción</label>
+        <div class="input-icon">{{ icon("info") }}
+          <input type="text" id="rol-descripcion" name="descripcion" maxlength="150" value="{{ datos.get('descripcion', '') }}" placeholder="Opcional">
+        </div>
+      </div>
+      <fieldset class="perm-list">
+        <legend class="field-legend">Permisos</legend>
+        {% for p in permisos %}
+          <label class="switch">
+            <input type="checkbox" name="permisos" value="{{ p.codigo }}" {% if p.codigo == 'usuarios.ver' %}checked{% endif %}>
+            <span class="switch__track" aria-hidden="true"></span>
+            <span class="switch__text">{{ p.descripcion }}</span>
+          </label>
+        {% endfor %}
+      </fieldset>
+      <button type="submit" class="btn btn--primary btn--block">{{ icon("plus") }} Crear rol</button>
+    </form>
+  </article>
+</section>
+{% endblock %}

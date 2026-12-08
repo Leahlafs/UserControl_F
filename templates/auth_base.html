@@ -1,0 +1,61 @@
+{% from "macros.html" import icon %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block titulo %}Acceso{% endblock %} · {{ app_nombre }}</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="auth-body">
+  <div class="auth">
+    <!-- Panel de marca -->
+    <section class="auth__brand" aria-hidden="false">
+      <div class="auth__brand-inner">
+        <div class="auth__logo">
+          <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="" width="52" height="52">
+          <div>
+            <span class="auth__name">{{ app_nombre }}</span>
+            <span class="auth__tagline">Gestión de usuarios · v{{ app_version }}</span>
+          </div>
+        </div>
+        <h2 class="auth__headline">Controle el acceso de su equipo de forma simple y segura.</h2>
+        <ul class="auth__features">
+          <li>{{ icon("shield") }} Roles y permisos configurables</li>
+          <li>{{ icon("user-check") }} Activación y desactivación de cuentas</li>
+          <li>{{ icon("search") }} Búsqueda y gestión de usuarios</li>
+          <li>{{ icon("lock") }} Contraseñas protegidas con hash</li>
+        </ul>
+        <div class="auth__academic">
+          {{ icon("graduation") }}
+          <span>{{ academico.universidad }} ({{ academico.siglas }}) · {{ academico.actividad }}</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulario -->
+    <section class="auth__panel">
+      <div class="auth__card animate-in">
+        <div class="flash-stack flash-stack--auth" aria-live="polite">
+          {% with mensajes = get_flashed_messages(with_categories=true) %}
+            {% for categoria, mensaje in mensajes %}
+              <div class="flash flash--{{ categoria }}" role="status" data-flash>
+                {{ icon("check" if categoria == "success" else ("info" if categoria == "info" else "alert")) }}
+                <span>{{ mensaje }}</span>
+                <button type="button" class="flash__close" data-flash-close aria-label="Cerrar mensaje">{{ icon("x") }}</button>
+              </div>
+            {% endfor %}
+          {% endwith %}
+        </div>
+        {% block contenido %}{% endblock %}
+      </div>
+      <p class="auth__footer">
+        Proyecto académico · Utilice únicamente datos ficticios ·
+        <a href="{{ url_for('acerca') }}">Acerca del proyecto</a>
+      </p>
+    </section>
+  </div>
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</body>
+</html>

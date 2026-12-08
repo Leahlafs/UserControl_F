@@ -1,10 +1,10 @@
-{% from "macros.html" import icon %}
+{% from "macros.html" import icon, avatar, csrf_field %}
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="UserControl - Sistema web de registro de usuarios. Práctica final UFHEC.">
+  <meta name="description" content="UserControl - Sistema web de gestión de usuarios. Práctica final UFHEC.">
   <title>{% block titulo %}Inicio{% endblock %} · {{ app_nombre }}</title>
   <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicon.svg') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
@@ -25,22 +25,38 @@
       </div>
 
       <nav class="sidebar__nav">
-        <p class="sidebar__section">Principal</p>
-        <a href="{{ url_for('dashboard') }}" class="nav-link {% if pagina == 'dashboard' %}is-active{% endif %}" {% if pagina == 'dashboard' %}aria-current="page"{% endif %}>
-          {{ icon("dashboard") }}<span>Dashboard</span>
-        </a>
-        <a href="{{ url_for('registro') }}" class="nav-link {% if pagina == 'registro' %}is-active{% endif %}" {% if pagina == 'registro' %}aria-current="page"{% endif %}>
-          {{ icon("user-plus") }}<span>Registrar usuario</span>
-        </a>
-        <a href="{{ url_for('usuarios') }}" class="nav-link {% if pagina == 'usuarios' %}is-active{% endif %}" {% if pagina == 'usuarios' %}aria-current="page"{% endif %}>
-          {{ icon("users") }}<span>Usuarios</span>
-          <span class="nav-link__badge" data-stat="total">{{ total_usuarios_global }}</span>
-        </a>
+        {% if usuario_actual %}
+          <p class="sidebar__section">Principal</p>
+          <a href="{{ url_for('dashboard') }}" class="nav-link {% if pagina == 'dashboard' %}is-active{% endif %}" {% if pagina == 'dashboard' %}aria-current="page"{% endif %}>
+            {{ icon("dashboard") }}<span>Dashboard</span>
+          </a>
+          {% if puede('usuarios.ver') %}
+          <a href="{{ url_for('usuarios') }}" class="nav-link {% if pagina == 'usuarios' %}is-active{% endif %}" {% if pagina == 'usuarios' %}aria-current="page"{% endif %}>
+            {{ icon("users") }}<span>Usuarios</span>
+            <span class="nav-link__badge" data-stat="total">{{ total_usuarios_global }}</span>
+          </a>
+          {% endif %}
+          {% if puede('usuarios.crear') %}
+          <a href="{{ url_for('usuario_nuevo') }}" class="nav-link {% if pagina == 'nuevo' %}is-active{% endif %}" {% if pagina == 'nuevo' %}aria-current="page"{% endif %}>
+            {{ icon("user-plus") }}<span>Nuevo usuario</span>
+          </a>
+          {% endif %}
+
+          {% if puede('roles.gestionar') %}
+          <p class="sidebar__section">Administración</p>
+          <a href="{{ url_for('roles') }}" class="nav-link {% if pagina == 'roles' %}is-active{% endif %}" {% if pagina == 'roles' %}aria-current="page"{% endif %}>
+            {{ icon("key") }}<span>Roles y permisos</span>
+          </a>
+          {% endif %}
+        {% endif %}
 
         <p class="sidebar__section">Proyecto</p>
         <a href="{{ url_for('acerca') }}" class="nav-link {% if pagina == 'acerca' %}is-active{% endif %}" {% if pagina == 'acerca' %}aria-current="page"{% endif %}>
           {{ icon("graduation") }}<span>Acerca del proyecto</span>
         </a>
+        {% if not usuario_actual %}
+        <a href="{{ url_for('login') }}" class="nav-link">{{ icon("log-in") }}<span>Iniciar sesión</span></a>
+        {% endif %}
       </nav>
 
       <div class="sidebar__academic">
@@ -62,7 +78,21 @@
         </div>
         <div class="topbar__meta">
           <span class="chip chip--env">{{ icon("database") }} Entorno local</span>
+          {% if usuario_actual %}
+          <div class="user-menu">
+            {{ avatar(usuario_actual.nombre, "avatar--sm") }}
+            <div class="user-menu__info">
+              <span class="user-menu__name">{{ usuario_actual.nombre }}</span>
+              <span class="user-menu__role">{{ usuario_actual.rol }}</span>
+            </div>
+            <form method="post" action="{{ url_for('logout') }}">
+              {{ csrf_field() }}
+              <button type="submit" class="icon-btn" title="Cerrar sesión" aria-label="Cerrar sesión">{{ icon("log-out") }}</button>
+            </form>
+          </div>
+          {% else %}
           <span class="chip chip--version">v{{ app_version }}</span>
+          {% endif %}
         </div>
       </header>
 
@@ -70,7 +100,7 @@
         {% with mensajes = get_flashed_messages(with_categories=true) %}
           {% for categoria, mensaje in mensajes %}
             <div class="flash flash--{{ categoria }}" role="status" data-flash>
-              {{ icon("check" if categoria == "success" else "alert") }}
+              {{ icon("check" if categoria == "success" else ("info" if categoria == "info" else "alert")) }}
               <span>{{ mensaje }}</span>
               <button type="button" class="flash__close" data-flash-close aria-label="Cerrar mensaje">{{ icon("x") }}</button>
             </div>
@@ -90,6 +120,20 @@
         </p>
         <p class="footer__note">Proyecto académico. Utilice únicamente datos ficticios en un entorno local.</p>
       </footer>
+    </div>
+  </div>
+
+  <!-- Diálogo de confirmación (eliminar, desactivar) -->
+  <div class="modal" id="modal-confirmar" hidden role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="modal__backdrop" data-modal-cancel></div>
+    <div class="modal__card">
+      <div class="modal__icon">{{ icon("alert") }}</div>
+      <h2 class="modal__title" id="modal-titulo">Confirmar acción</h2>
+      <p class="modal__text" data-modal-text>¿Desea continuar?</p>
+      <div class="modal__actions">
+        <button type="button" class="btn btn--secondary" data-modal-cancel>Cancelar</button>
+        <button type="button" class="btn btn--danger" data-modal-accept>Confirmar</button>
+      </div>
     </div>
   </div>
 

@@ -1,4 +1,4 @@
-{#- Macros reutilizables de UserControl -#}
+{#- Macros reutilizables de UserControl (v2.0) -#}
 
 {% macro icon(nombre, clase="") -%}
 <svg class="icon {{ clase }}" aria-hidden="true" focusable="false"><use href="{{ url_for('static', filename='img/iconos.svg') }}#i-{{ nombre }}"></use></svg>
@@ -14,4 +14,21 @@
 <p class="field-error" data-error-for="{{ campo }}" {% if not errores.get(campo) %}hidden{% endif %}>
   {{ icon("alert") }}<span>{{ errores.get(campo, "") }}</span>
 </p>
+{%- endmacro %}
+
+{% macro csrf_field() -%}
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{%- endmacro %}
+
+{% macro badge_rol(rol) -%}
+{%- set clase = {"Administrador": "admin", "Supervisor": "supervisor", "Consultor": "consultor"}.get(rol, "custom") -%}
+<span class="badge badge--rol badge--{{ clase }}">{{ icon("shield") }} {{ rol or "Sin rol" }}</span>
+{%- endmacro %}
+
+{% macro badge_estado(activo) -%}
+{% if activo %}
+<span class="badge badge--success"><span class="dot"></span> Activo</span>
+{% else %}
+<span class="badge badge--danger"><span class="dot"></span> Inactivo</span>
+{% endif %}
 {%- endmacro %}

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import icon, avatar %}
+{% from "macros.html" import icon, avatar, badge_rol, badge_estado %}
 
 {% block titulo %}Dashboard{% endblock %}
 {% block migas %}Dashboard{% endblock %}
@@ -9,14 +9,21 @@
 <section class="hero animate-in">
   <div class="hero__body">
     <span class="hero__eyebrow">{{ icon("graduation") }} {{ academico.siglas }} · {{ academico.actividad }}</span>
-    <h2 class="hero__title">Bienvenido a {{ app_nombre }}</h2>
+    <h2 class="hero__title">Hola, {{ usuario_actual.nombre }}</h2>
     <p class="hero__text">
-      Sistema web de registro y consulta de usuarios desarrollado con el
-      <strong>{{ academico.tema }}</strong>. Esta es la versión {{ app_version }}.
+      Su rol es <strong>{{ usuario_actual.rol }}</strong>. Este es el resumen de UserControl
+      versión {{ app_version }}, desarrollado con el {{ academico.tema }}.
     </p>
     <div class="hero__actions">
-      <a href="{{ url_for('registro') }}" class="btn btn--light">{{ icon("user-plus") }} Registrar usuario</a>
-      <a href="{{ url_for('usuarios') }}" class="btn btn--ghost-light">{{ icon("users") }} Ver usuarios</a>
+      {% if puede('usuarios.crear') %}
+      <a href="{{ url_for('usuario_nuevo') }}" class="btn btn--light">{{ icon("user-plus") }} Nuevo usuario</a>
+      {% endif %}
+      {% if puede('usuarios.ver') %}
+      <a href="{{ url_for('usuarios') }}" class="btn btn--ghost-light">{{ icon("search") }} Buscar usuarios</a>
+      {% endif %}
+      {% if puede('roles.gestionar') %}
+      <a href="{{ url_for('roles') }}" class="btn btn--ghost-light">{{ icon("key") }} Roles y permisos</a>
+      {% endif %}
     </div>
   </div>
   <div class="hero__art" aria-hidden="true">
@@ -25,37 +32,55 @@
   </div>
 </section>
 
+{% if duplicados %}
+<section class="alert-card animate-in" role="alert">
+  <div class="alert-card__icon">{{ icon("alert") }}</div>
+  <div>
+    <h3 class="alert-card__title">Correos duplicados heredados de la versión 1.0</h3>
+    <p class="alert-card__text">
+      La base de datos contiene {{ duplicados|length }} correo(s) repetido(s) registrados antes de corregir BUG-001.
+      Edite los usuarios afectados para que cada correo sea único; mientras tanto no se permiten nuevos duplicados.
+    </p>
+    <div class="tags">
+      {% for d in duplicados %}
+        <a class="tag" href="{{ url_for('usuarios', q=d.correo) }}">{{ d.correo }} ({{ d.cantidad }})</a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
 <section class="stats" aria-label="Estadísticas">
   <article class="stat-card animate-in" style="--delay: .05s">
     <div class="stat-card__icon stat-card__icon--blue">{{ icon("users") }}</div>
     <div>
       <p class="stat-card__label">Total de usuarios</p>
       <p class="stat-card__value" data-stat="total" data-count-to="{{ estadisticas.total }}">{{ estadisticas.total }}</p>
-      <p class="stat-card__hint">Registrados en la base de datos</p>
+      <p class="stat-card__hint"><span data-stat="registrados_hoy">{{ estadisticas.registrados_hoy }}</span> registrados hoy</p>
     </div>
   </article>
   <article class="stat-card animate-in" style="--delay: .1s">
-    <div class="stat-card__icon stat-card__icon--green">{{ icon("calendar") }}</div>
+    <div class="stat-card__icon stat-card__icon--green">{{ icon("user-check") }}</div>
     <div>
-      <p class="stat-card__label">Registrados hoy</p>
-      <p class="stat-card__value" data-stat="registrados_hoy" data-count-to="{{ estadisticas.registrados_hoy }}">{{ estadisticas.registrados_hoy }}</p>
-      <p class="stat-card__hint">Altas durante el día actual</p>
+      <p class="stat-card__label">Usuarios activos</p>
+      <p class="stat-card__value" data-stat="activos" data-count-to="{{ estadisticas.activos }}">{{ estadisticas.activos }}</p>
+      <p class="stat-card__hint"><span data-stat="porcentaje_activos">{{ estadisticas.porcentaje_activos }}</span> % del total</p>
     </div>
   </article>
   <article class="stat-card animate-in" style="--delay: .15s">
-    <div class="stat-card__icon stat-card__icon--violet">{{ icon("activity") }}</div>
+    <div class="stat-card__icon stat-card__icon--red">{{ icon("user-x") }}</div>
     <div>
-      <p class="stat-card__label">Últimos 7 días</p>
-      <p class="stat-card__value" data-stat="ultimos_7_dias" data-count-to="{{ estadisticas.ultimos_7_dias }}">{{ estadisticas.ultimos_7_dias }}</p>
-      <p class="stat-card__hint">Registros de la semana</p>
+      <p class="stat-card__label">Usuarios inactivos</p>
+      <p class="stat-card__value" data-stat="inactivos" data-count-to="{{ estadisticas.inactivos }}">{{ estadisticas.inactivos }}</p>
+      <p class="stat-card__hint">Sin acceso al sistema</p>
     </div>
   </article>
   <article class="stat-card animate-in" style="--delay: .2s">
-    <div class="stat-card__icon stat-card__icon--amber">{{ icon("phone") }}</div>
+    <div class="stat-card__icon stat-card__icon--violet">{{ icon("log-in") }}</div>
     <div>
-      <p class="stat-card__label">Con teléfono</p>
-      <p class="stat-card__value" data-stat="con_telefono" data-count-to="{{ estadisticas.con_telefono }}">{{ estadisticas.con_telefono }}</p>
-      <p class="stat-card__hint">Usuarios con dato de contacto</p>
+      <p class="stat-card__label">Accesos hoy</p>
+      <p class="stat-card__value" data-stat="accesos_hoy" data-count-to="{{ estadisticas.accesos_hoy }}">{{ estadisticas.accesos_hoy }}</p>
+      <p class="stat-card__hint">Usuarios que iniciaron sesión</p>
     </div>
   </article>
 </section>
@@ -73,9 +98,7 @@
       {% for dia in estadisticas.actividad %}
         <div class="chart__col" title="{{ dia.fecha }}: {{ dia.cantidad }} registro(s)">
           <span class="chart__value">{{ dia.cantidad }}</span>
-          <div class="chart__track">
-            <div class="chart__bar" style="--h: {{ [dia.porcentaje, 4]|max }}%"></div>
-          </div>
+          <div class="chart__track"><div class="chart__bar" style="--h: {{ [dia.porcentaje, 4]|max }}%"></div></div>
           <span class="chart__label">{{ dia.etiqueta }}</span>
         </div>
       {% endfor %}
@@ -85,77 +108,87 @@
   <article class="card animate-in" style="--delay: .3s">
     <header class="card__header">
       <div>
-        <h3 class="card__title">Resumen del sistema</h3>
-        <p class="card__subtitle">Estado de la versión {{ app_version }}</p>
+        <h3 class="card__title">Usuarios por rol</h3>
+        <p class="card__subtitle">Distribución actual</p>
       </div>
+      <span class="chip">{{ icon("pie") }} {{ estadisticas.por_rol|length }} roles</span>
     </header>
-    <ul class="summary-list">
-      <li>
-        <span class="summary-list__icon">{{ icon("clock") }}</span>
-        <div>
-          <p class="summary-list__label">Último registro</p>
-          <p class="summary-list__value">
-            {% if estadisticas.ultimo_nombre %}{{ estadisticas.ultimo_nombre }} · <span class="muted">{{ estadisticas.ultima_fecha }}</span>{% else %}<span class="muted">Sin registros todavía</span>{% endif %}
-          </p>
-        </div>
-      </li>
-      <li>
-        <span class="summary-list__icon">{{ icon("shield") }}</span>
-        <div>
-          <p class="summary-list__label">Seguridad de contraseñas</p>
-          <p class="summary-list__value">Almacenadas mediante hash (Werkzeug)</p>
-        </div>
-      </li>
-      <li>
-        <span class="summary-list__icon">{{ icon("database") }}</span>
-        <div>
-          <p class="summary-list__label">Base de datos</p>
-          <p class="summary-list__value">SQLite local · inicialización automática</p>
-        </div>
-      </li>
-      <li>
-        <span class="summary-list__icon summary-list__icon--warn">{{ icon("bug") }}</span>
-        <div>
-          <p class="summary-list__label">Versión en evaluación</p>
-          <p class="summary-list__value">3 errores conocidos documentados para pruebas académicas (BUG-001 a BUG-003)</p>
-        </div>
-      </li>
+    <ul class="dist">
+      {% for r in estadisticas.por_rol %}
+        <li class="dist__item">
+          <div class="dist__head">{{ badge_rol(r.rol) }}<strong>{{ r.cantidad }}</strong></div>
+          <div class="dist__track"><span class="dist__bar dist__bar--{{ loop.index0 % 4 }}" style="--w: {{ r.porcentaje }}%"></span></div>
+        </li>
+      {% endfor %}
     </ul>
+    <div class="ring-stat">
+      <div class="ring" style="--p: {{ estadisticas.porcentaje_activos }}">
+        <span>{{ estadisticas.porcentaje_activos }}%</span>
+      </div>
+      <div>
+        <p class="summary-list__label">Cuentas activas</p>
+        <p class="summary-list__value">{{ estadisticas.activos }} de {{ estadisticas.total }} usuarios pueden iniciar sesión</p>
+      </div>
+    </div>
   </article>
 </section>
 
-<section class="card animate-in" style="--delay: .35s">
-  <header class="card__header">
-    <div>
-      <h3 class="card__title">Registros recientes</h3>
-      <p class="card__subtitle">Los últimos 5 usuarios registrados</p>
-    </div>
-    <a href="{{ url_for('usuarios') }}" class="btn btn--secondary btn--sm">Ver todos {{ icon("arrow-right") }}</a>
-  </header>
-  {% if recientes %}
-    <div class="table-wrap">
-      <table class="table">
-        <thead>
-          <tr><th>Usuario</th><th>Correo</th><th class="hide-sm">Fecha de registro</th></tr>
-        </thead>
-        <tbody>
-          {% for u in recientes %}
-            <tr>
-              <td><div class="user-cell">{{ avatar(u.nombre) }}<span class="user-cell__name">{{ u.nombre }}</span></div></td>
-              <td class="mono-soft">{{ u.correo }}</td>
-              <td class="hide-sm muted">{{ u.fecha_registro }}</td>
-            </tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
-  {% else %}
-    <div class="empty">
-      <div class="empty__icon">{{ icon("users") }}</div>
-      <p class="empty__title">Aún no hay usuarios registrados</p>
-      <p class="empty__text">Comience registrando el primer usuario del sistema.</p>
-      <a href="{{ url_for('registro') }}" class="btn btn--primary">{{ icon("user-plus") }} Registrar usuario</a>
-    </div>
+<section class="grid-2">
+  {% if puede('usuarios.ver') %}
+  <article class="card animate-in" style="--delay: .35s">
+    <header class="card__header">
+      <div>
+        <h3 class="card__title">Registros recientes</h3>
+        <p class="card__subtitle">Los últimos 5 usuarios registrados</p>
+      </div>
+      <a href="{{ url_for('usuarios') }}" class="btn btn--secondary btn--sm">Ver todos {{ icon("arrow-right") }}</a>
+    </header>
+    {% if recientes %}
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Usuario</th><th class="hide-sm">Rol</th><th>Estado</th></tr></thead>
+          <tbody>
+            {% for u in recientes %}
+              <tr style="--row: {{ loop.index0 }}">
+                <td><div class="user-cell">{{ avatar(u.nombre) }}<div><span class="user-cell__name">{{ u.nombre }}</span><span class="user-cell__sub">{{ u.correo }}</span></div></div></td>
+                <td class="hide-sm">{{ badge_rol(u.rol) }}</td>
+                <td>{{ badge_estado(u.activo) }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="empty">
+        <div class="empty__icon">{{ icon("users") }}</div>
+        <p class="empty__title">Aún no hay usuarios registrados</p>
+      </div>
+    {% endif %}
+  </article>
   {% endif %}
+
+  <article class="card animate-in" style="--delay: .4s">
+    <header class="card__header">
+      <div>
+        <h3 class="card__title">Últimos accesos</h3>
+        <p class="card__subtitle">Inicios de sesión más recientes</p>
+      </div>
+    </header>
+    {% if estadisticas.ultimos_accesos %}
+      <ul class="summary-list">
+        {% for a in estadisticas.ultimos_accesos %}
+          <li>
+            {{ avatar(a.nombre) }}
+            <div>
+              <p class="summary-list__value">{{ a.nombre }}</p>
+              <p class="summary-list__label">{{ a.rol }} · {{ a.ultimo_acceso }}</p>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="muted">Todavía no hay accesos registrados.</p>
+    {% endif %}
+  </article>
 </section>
 {% endblock %}

@@ -1,0 +1,62 @@
+{% extends "auth_base.html" %}
+{% from "macros.html" import icon, campo_error, csrf_field %}
+
+{% block titulo %}Configuración inicial{% endblock %}
+
+{% block contenido %}
+<header class="auth__header">
+  <span class="chip">{{ icon("shield") }} Primer uso</span>
+  <h1 class="auth__title">Cree la cuenta de administrador</h1>
+  <p class="auth__subtitle">No existe ningún administrador activo. Esta cuenta tendrá control total del sistema.</p>
+</header>
+
+<form method="post" action="{{ url_for('configuracion_inicial') }}" class="form" data-validate novalidate autocomplete="off">
+  {{ csrf_field() }}
+  <div class="field {% if errores.nombre %}has-error{% endif %}">
+    <label for="nombre">Nombre completo <span class="required">*</span></label>
+    <div class="input-icon">{{ icon("user") }}
+      <input type="text" id="nombre" name="nombre" value="{{ datos.get('nombre', '') }}" maxlength="100"
+             placeholder="Ej.: Administrador (ficticio)" data-required data-label="El nombre completo">
+    </div>
+    {{ campo_error(errores, "nombre") }}
+  </div>
+
+  <div class="field {% if errores.correo %}has-error{% endif %}">
+    <label for="correo">Correo electrónico <span class="required">*</span></label>
+    <div class="input-icon">{{ icon("mail") }}
+      <input type="email" id="correo" name="correo" value="{{ datos.get('correo', '') }}" maxlength="150"
+             placeholder="admin@example.com" data-required data-email data-label="El correo electrónico">
+    </div>
+    {{ campo_error(errores, "correo") }}
+  </div>
+
+  <input type="hidden" name="telefono" value="">
+
+  <div class="field {% if errores.password %}has-error{% endif %}">
+    <label for="password">Contraseña <span class="required">*</span></label>
+    <div class="input-icon input-icon--action">{{ icon("lock") }}
+      <input type="password" id="password" name="password" placeholder="Mínimo {{ min_password }} caracteres"
+             autocomplete="new-password" data-required data-minlength="{{ min_password }}" data-label="La contraseña" data-strength-source>
+      <button type="button" class="input-action" data-toggle-password="password" aria-label="Mostrar contraseña">
+        {{ icon("eye", "icon-show") }}{{ icon("eye-off", "icon-hide") }}
+      </button>
+    </div>
+    <div class="strength" data-strength aria-live="polite">
+      <div class="strength__bar"><span></span></div>
+      <span class="strength__text">Seguridad de la contraseña</span>
+    </div>
+    {{ campo_error(errores, "password") }}
+  </div>
+
+  <div class="field {% if errores.confirmar_password %}has-error{% endif %}">
+    <label for="confirmar_password">Confirmar contraseña <span class="required">*</span></label>
+    <div class="input-icon">{{ icon("lock") }}
+      <input type="password" id="confirmar_password" name="confirmar_password" placeholder="Repita la contraseña"
+             autocomplete="new-password" data-required data-match="password" data-label="La confirmación de la contraseña">
+    </div>
+    {{ campo_error(errores, "confirmar_password") }}
+  </div>
+
+  <button type="submit" class="btn btn--primary btn--block">{{ icon("user-check") }} Crear administrador</button>
+</form>
+{% endblock %}

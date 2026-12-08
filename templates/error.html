@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon %}
+
+{% block titulo %}{{ titulo }}{% endblock %}
+{% block migas %}Error {{ codigo }}{% endblock %}
+{% block encabezado %}{{ titulo }}{% endblock %}
+
+{% block contenido %}
+<section class="card empty empty--page animate-in">
+  <div class="empty__icon">{{ icon("lock" if codigo == 403 else "alert") }}</div>
+  <p class="empty__code">{{ codigo }}</p>
+  <p class="empty__title">{{ titulo }}</p>
+  <p class="empty__text">{{ mensaje }}</p>
+  <a href="{{ url_for('dashboard') }}" class="btn btn--primary">{{ icon("home") }} Ir al dashboard</a>
+</section>
+{% endblock %}

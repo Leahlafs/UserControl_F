@@ -1,60 +1,126 @@
 {% extends "base.html" %}
-{% from "macros.html" import icon, avatar %}
+{% from "macros.html" import icon, avatar, badge_rol, badge_estado, csrf_field %}
 
 {% block titulo %}Usuarios{% endblock %}
 {% block migas %}Usuarios / Listado{% endblock %}
-{% block encabezado %}Usuarios registrados{% endblock %}
+{% block encabezado %}Usuarios{% endblock %}
 
 {% block contenido %}
 <section class="card animate-in">
   <header class="card__header card__header--wrap">
     <div>
-      <h2 class="card__title">Listado de usuarios</h2>
+      <h2 class="card__title">Gestión de usuarios</h2>
       <p class="card__subtitle">
-        Total: <strong data-stat="total">{{ usuarios|length }}</strong> usuario(s) registrado(s)
+        {% if filtrando %}
+          Mostrando <strong>{{ usuarios|length }}</strong> de {{ total }} usuario(s)
+        {% else %}
+          Total: <strong data-stat="total">{{ total }}</strong> usuario(s) registrado(s)
+        {% endif %}
       </p>
     </div>
-    <a href="{{ url_for('registro') }}" class="btn btn--primary">{{ icon("user-plus") }} Nuevo usuario</a>
+    {% if puede('usuarios.crear') %}
+    <a href="{{ url_for('usuario_nuevo') }}" class="btn btn--primary">{{ icon("user-plus") }} Nuevo usuario</a>
+    {% endif %}
   </header>
+
+  <!-- Búsqueda y filtros -->
+  <form method="get" action="{{ url_for('usuarios') }}" class="toolbar" role="search" data-filtros>
+    <div class="input-icon toolbar__search">
+      {{ icon("search") }}
+      <input type="search" name="q" value="{{ filtros.q }}" placeholder="Buscar por nombre, correo o teléfono" aria-label="Buscar usuarios" maxlength="100">
+    </div>
+    <select name="rol" class="select" aria-label="Filtrar por rol" data-autosubmit>
+      <option value="">Todos los roles</option>
+      {% for r in roles %}
+        <option value="{{ r.id }}" {% if filtros.rol == r.id|string %}selected{% endif %}>{{ r.nombre }}</option>
+      {% endfor %}
+    </select>
+    <select name="estado" class="select" aria-label="Filtrar por estado" data-autosubmit>
+      <option value="">Todos los estados</option>
+      <option value="activos" {% if filtros.estado == 'activos' %}selected{% endif %}>Activos</option>
+      <option value="inactivos" {% if filtros.estado == 'inactivos' %}selected{% endif %}>Inactivos</option>
+    </select>
+    <button type="submit" class="btn btn--secondary">{{ icon("filter") }} Buscar</button>
+    {% if filtrando %}
+      <a href="{{ url_for('usuarios') }}" class="btn btn--ghost">{{ icon("x") }} Limpiar</a>
+    {% endif %}
+  </form>
 
   {% if usuarios %}
     <div class="table-wrap">
       <table class="table table--hover" id="tabla-usuarios">
         <thead>
           <tr>
-            <th scope="col">ID</th>
+            <th scope="col" class="hide-sm">ID</th>
             <th scope="col">Usuario</th>
-            <th scope="col">Correo electrónico</th>
-            <th scope="col" class="hide-sm">Teléfono</th>
-            <th scope="col" class="hide-md">Contraseña</th>
-            <th scope="col" class="hide-sm">Fecha de registro</th>
+            <th scope="col" class="hide-md">Teléfono</th>
+            <th scope="col" class="hide-sm">Rol</th>
+            <th scope="col" class="hide-sm">Estado</th>
+            <th scope="col" class="hide-md">Último acceso</th>
+            <th scope="col" class="text-right">Acciones</th>
           </tr>
         </thead>
         <tbody>
           {% for u in usuarios %}
-            <tr style="--row: {{ loop.index0 }}">
-              <td class="muted">#{{ u.id }}</td>
-              <td><div class="user-cell">{{ avatar(u.nombre) }}<span class="user-cell__name">{{ u.nombre }}</span></div></td>
-              <td class="mono-soft">{{ u.correo }}</td>
-              <td class="hide-sm">{% if u.telefono %}{{ u.telefono }}{% else %}<span class="muted">—</span>{% endif %}</td>
-              <td class="hide-md">
-                <span class="badge badge--success" title="Hash almacenado: {{ u.password_hash[:24] }}…">
-                  {{ icon("lock") }} Protegida
-                </span>
-                <code class="hash-preview">{{ u.password_hash.split('$')[0] }}</code>
+            {% set es_yo = usuario_actual and u.id == usuario_actual.id %}
+            <tr style="--row: {{ loop.index0 }}" class="{% if not u.activo %}is-inactive{% endif %}">
+              <td class="muted hide-sm">#{{ u.id }}</td>
+              <td>
+                <div class="user-cell">
+                  {{ avatar(u.nombre) }}
+                  <div>
+                    <span class="user-cell__name">{{ u.nombre }}{% if es_yo %} <span class="badge badge--info">Usted</span>{% endif %}</span>
+                    <span class="user-cell__sub">{{ u.correo }}</span>
+                    <span class="user-cell__meta show-sm">{{ badge_rol(u.rol) }} {{ badge_estado(u.activo) }}</span>
+                  </div>
+                </div>
               </td>
-              <td class="hide-sm muted">{{ u.fecha_registro }}</td>
+              <td class="hide-md">{% if u.telefono %}{{ u.telefono }}{% else %}<span class="muted">—</span>{% endif %}</td>
+              <td class="hide-sm">{{ badge_rol(u.rol) }}</td>
+              <td class="hide-sm">{{ badge_estado(u.activo) }}</td>
+              <td class="hide-md muted">{{ u.ultimo_acceso or "Nunca" }}</td>
+              <td>
+                <div class="actions">
+                  {% if puede('usuarios.editar') %}
+                    <a href="{{ url_for('usuario_editar', usuario_id=u.id) }}" class="icon-btn" title="Editar" aria-label="Editar a {{ u.nombre }}">{{ icon("edit") }}</a>
+                  {% endif %}
+                  {% if puede('usuarios.estado') and not es_yo %}
+                    <form method="post" action="{{ url_for('usuario_estado', usuario_id=u.id) }}"
+                          {% if u.activo %}data-confirm="¿Desactivar a «{{ u.nombre }}»? No podrá iniciar sesión hasta que se active de nuevo." data-confirm-label="Desactivar"{% endif %}>
+                      {{ csrf_field() }}
+                      <input type="hidden" name="next" value="{{ request.full_path }}">
+                      <button type="submit" class="icon-btn {% if u.activo %}icon-btn--warn{% else %}icon-btn--ok{% endif %}"
+                              title="{{ 'Desactivar' if u.activo else 'Activar' }}"
+                              aria-label="{{ 'Desactivar' if u.activo else 'Activar' }} a {{ u.nombre }}">{{ icon("power") }}</button>
+                    </form>
+                  {% endif %}
+                  {% if puede('usuarios.eliminar') and not es_yo %}
+                    <form method="post" action="{{ url_for('usuario_eliminar', usuario_id=u.id) }}"
+                          data-confirm="¿Eliminar definitivamente a «{{ u.nombre }}»? Esta acción no se puede deshacer." data-confirm-label="Eliminar">
+                      {{ csrf_field() }}
+                      <input type="hidden" name="next" value="{{ request.full_path }}">
+                      <button type="submit" class="icon-btn icon-btn--danger" title="Eliminar" aria-label="Eliminar a {{ u.nombre }}">{{ icon("trash") }}</button>
+                    </form>
+                  {% endif %}
+                </div>
+              </td>
             </tr>
           {% endfor %}
         </tbody>
       </table>
+    </div>
+  {% elif filtrando %}
+    <div class="empty">
+      <div class="empty__icon">{{ icon("search") }}</div>
+      <p class="empty__title">No se encontraron usuarios</p>
+      <p class="empty__text">Ningún usuario coincide con la búsqueda o los filtros aplicados.</p>
+      <a href="{{ url_for('usuarios') }}" class="btn btn--secondary">{{ icon("x") }} Limpiar filtros</a>
     </div>
   {% else %}
     <div class="empty">
       <div class="empty__icon">{{ icon("users") }}</div>
       <p class="empty__title">No hay usuarios registrados</p>
       <p class="empty__text">Los usuarios que registre aparecerán en esta tabla.</p>
-      <a href="{{ url_for('registro') }}" class="btn btn--primary">{{ icon("user-plus") }} Registrar el primer usuario</a>
     </div>
   {% endif %}
 </section>
