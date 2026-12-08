@@ -131,14 +131,4 @@ gh pr create --base main --head <su-rama> --title "<titulo>" --body "<descripcio
 | El commit tiene un error en el mensaje (aún sin push) | `git commit --amend -m "nuevo mensaje"`. |
 | `python` no se reconoce | Reinstale Python marcando *Add python.exe to PATH*. |
 
-## 7. Verificación común a todos
 
-Antes de subir, cada integrante ejecuta el proyecto completo recibido:
-
-```powershell
-cd $HOME\Desktop\UserControl
-.\iniciar.bat pruebas     # resultado esperado: sin fallos, con 10 "xfailed"
-.\iniciar.bat             # abrir http://127.0.0.1:5000 y revisar su parte
-```
-
-Detenga el servidor con `CTRL + C`.
