@@ -1,0 +1,5 @@
+# Normalización de finales de línea
+* text=auto
+*.bat text eol=crlf
+*.py text eol=lf
+*.svg text eol=lf
