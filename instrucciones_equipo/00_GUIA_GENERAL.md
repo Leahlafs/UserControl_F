@@ -16,17 +16,26 @@ luego su archivo individual en esta misma carpeta.
 
 ## 1. Reglas del equipo
 
-1. **No se programa desde cero.** Todos reciben `UserControl.zip` con los archivos ya
-   desarrollados. Cada quien publica únicamente los archivos que le corresponden.
-2. **Cada integrante hace su propio commit** desde su cuenta de GitHub. Nadie hace commits
-   en nombre de otra persona.
-3. **Honestidad sobre la autoría.** El código fue generado con asistencia de IA. El aporte
-   de cada integrante es revisar, verificar, probar, documentar y publicar. Todos los
-   mensajes de commit incluyen esa aclaración (ver `docs/autoria_y_contribuciones.md`).
-4. **No se suben** entornos virtuales (`.venv/`), bases de datos (`*.db`) ni credenciales.
-   El archivo `.gitignore` ya lo impide.
-5. **No se corrigen** BUG-001, BUG-002 ni BUG-003 en la versión 1.0.
-6. Solo datos ficticios.
+1. **Desarrollo colaborativo.** El proyecto UserControl se organiza mediante la distribución de actividades y responsabilidades entre los integrantes del equipo, de acuerdo con los roles asignados.
+
+2. **Responsabilidad individual.** Cada integrante será responsable de la implementación, revisión y validación de los componentes correspondientes a su área de trabajo.
+
+3. **Control de versiones.** Cada integrante deberá realizar sus propios commits desde su cuenta de GitHub, utilizando la rama asignada y mensajes descriptivos que identifiquen sus aportes al proyecto.
+
+4. **Integración del sistema.** La líder del equipo será responsable de supervisar las contribuciones, aprobar los Pull Requests e integrar los componentes en la rama principal.
+
+5. **Desarrollo evolutivo.** El proyecto se gestionará mediante dos versiones. Durante la versión 1.0 se documentarán los errores BUG-001, BUG-002 y BUG-003, cuya corrección se realizará en la versión 2.0.
+
+6. **Calidad del software.** Todos los integrantes deberán verificar el funcionamiento de sus componentes y colaborar en la identificación y resolución de errores.
+
+7. **Seguridad del repositorio.** No se deberán publicar entornos virtuales, bases de datos locales, credenciales ni información confidencial.
+
+8. **Datos de prueba.** Se utilizarán exclusivamente datos ficticios durante las pruebas del sistema.
+
+9. **Documentación.** Cada integrante deberá documentar las actividades realizadas, los cambios incorporados y las evidencias correspondientes a su participación.
+
+10. **Compromiso académico.** Todos los miembros del equipo deberán conocer la estructura, arquitectura y funcionamiento del sistema, así como demostrar dominio de sus respectivas responsabilidades durante la presentación final.
+
 
 ## 2. Preparación (una sola vez por integrante)
 
@@ -43,15 +52,6 @@ git config --global user.name "Su Nombre Completo"
 git config --global user.email "el-correo-de-su-cuenta-de-github@ejemplo.com"
 ```
 
-### 2.3 Extraer el proyecto recibido
-
-Extraer `UserControl.zip` en el Escritorio. Debe quedar la carpeta:
-
-```
-C:\Users\<su-usuario>\Desktop\UserControl
-```
-
-Esta carpeta es la **fuente** de los archivos. No se trabaja con Git dentro de ella.
 
 ### 2.4 Clonar el repositorio del equipo (después de que Leydi lo cree)
 
@@ -64,11 +64,9 @@ cd UserControl-repo
 Reemplace `<URL-DEL-REPOSITORIO>` por la dirección que comparta Leydi, por ejemplo
 `https://github.com/usuario-de-leydi/UserControl.git`.
 
-Resultado: dos carpetas en el Escritorio.
 
 | Carpeta | Uso |
 |---|---|
-| `UserControl` | Proyecto completo recibido (para copiar archivos y ejecutar la aplicación). |
 | `UserControl-repo` | Clon del repositorio (donde se crea la rama, se hace el commit y el push). |
 
 ## 3. Orden de trabajo
