@@ -72,12 +72,7 @@ docs: agregar README y documentación académica
 - **Reviewer:** Leydi Ana
 - **Descripción (plantilla):**
 
-```markdown
-## Qué incluye
-- README.md: descripción, instalación, ejecución, pruebas, estructura, equipo y autoría.
-- docs/arquitectura.md: capas, rutas, modelo de datos y seguridad.
-- docs/desarrollo_evolutivo.md: método evolutivo, iteraciones y plan de la v2.0.
-- docs/autoria_y_contribuciones.md: distinción entre código generado con IA y aportes del equipo.
+
 
 ## Verificación realizada
 - [ ] Seguí el README y la aplicación funcionó.
