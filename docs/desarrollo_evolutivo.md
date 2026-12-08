@@ -76,7 +76,7 @@ la versión anterior.
 | Versión | Fecha | Estado | Detalle |
 |---|---|---|---|
 | 1.0.0 | 2026-12-07 | Entregada para evaluación | Ver `CHANGELOG.md`. |
-| 2.0.0 | 2026-12-07 | Entregada; pendiente de verificación QA | Ver `CHANGELOG.md`. |
+| 2.0.0 | 2026-12-07 | Entregada y verificada por QA (2026-12-08) | Ver `CHANGELOG.md` y `docs/evidencias/`. |
 
 ## 6. Lecciones para documentar al cierre
 

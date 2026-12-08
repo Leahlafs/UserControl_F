@@ -1,0 +1,59 @@
+UserControl v1.0 (etiqueta v1.0, commit c225351) - 2026-12-08 16:45
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\it\Desktop\spley\UserControl_F\.venv\Scripts\python.exe
+rootdir: C:\Users\it\AppData\Local\Temp\usercontrol_v1
+configfile: pytest.ini
+testpaths: tests
+collecting ... collected 38 items
+
+tests/test_consulta.py::test_paginas_principales_responden PASSED        [  2%]
+tests/test_consulta.py::test_pagina_inexistente_devuelve_404 PASSED      [  5%]
+tests/test_consulta.py::test_cp06_listado_vacio_muestra_estado_vacio PASSED [  7%]
+tests/test_consulta.py::test_cp06_listado_muestra_usuarios_registrados PASSED [ 10%]
+tests/test_consulta.py::test_cp06_listado_no_muestra_contrasenas_en_texto_plano PASSED [ 13%]
+tests/test_consulta.py::test_cp06_api_usuarios_no_expone_hash PASSED     [ 15%]
+tests/test_consulta.py::test_cp09_contador_aumenta_con_cada_registro PASSED [ 18%]
+tests/test_consulta.py::test_cp09_contador_no_cambia_si_el_registro_falla PASSED [ 21%]
+tests/test_consulta.py::test_cp09_dashboard_muestra_total PASSED         [ 23%]
+tests/test_consulta.py::test_cp10_base_de_datos_se_crea_automaticamente PASSED [ 26%]
+tests/test_consulta.py::test_cp10_init_db_es_idempotente PASSED          [ 28%]
+tests/test_consulta.py::test_obtener_usuario_por_id PASSED               [ 31%]
+tests/test_consulta.py::test_carga_de_datos_demo_usa_correos_ficticios PASSED [ 34%]
+tests/test_errores_conocidos.py::test_cp03_bug001_no_debe_permitir_correo_duplicado XFAIL [ 36%]
+tests/test_errores_conocidos.py::test_cp03_bug001_duplicado_con_mayusculas XFAIL [ 39%]
+tests/test_errores_conocidos.py::test_cp04_bug002_no_debe_permitir_correo_invalido[correo-invalido] XFAIL [ 42%]
+tests/test_errores_conocidos.py::test_cp04_bug002_no_debe_permitir_correo_invalido[usuario@] XFAIL [ 44%]
+tests/test_errores_conocidos.py::test_cp04_bug002_no_debe_permitir_correo_invalido[@example.com] XFAIL [ 47%]
+tests/test_errores_conocidos.py::test_cp04_bug002_no_debe_permitir_correo_invalido[usuario@dominio] XFAIL [ 50%]
+tests/test_errores_conocidos.py::test_cp04_bug002_no_debe_permitir_correo_invalido[usuario example.com] XFAIL [ 52%]
+tests/test_errores_conocidos.py::test_cp05_bug003_no_debe_permitir_contrasena_corta[1] XFAIL [ 55%]
+tests/test_errores_conocidos.py::test_cp05_bug003_no_debe_permitir_contrasena_corta[abc] XFAIL [ 57%]
+tests/test_errores_conocidos.py::test_cp05_bug003_no_debe_permitir_contrasena_corta[1234567] XFAIL [ 60%]
+tests/test_registro.py::test_cp01_registro_valido_guarda_usuario PASSED  [ 63%]
+tests/test_registro.py::test_cp01_registro_valido_muestra_mensaje_de_exito PASSED [ 65%]
+tests/test_registro.py::test_cp01_registro_sin_telefono_es_valido PASSED [ 68%]
+tests/test_registro.py::test_registro_elimina_espacios_sobrantes PASSED  [ 71%]
+tests/test_registro.py::test_cp02_campo_obligatorio_vacio_es_rechazado[nombre-El nombre completo es obligatorio.] PASSED [ 73%]
+tests/test_registro.py::test_cp02_campo_obligatorio_vacio_es_rechazado[correo-El correo electr\xf3nico es obligatorio.] PASSED [ 76%]
+tests/test_registro.py::test_cp02_campo_obligatorio_vacio_es_rechazado[password-La contrase\xf1a es obligatoria.] PASSED [ 78%]
+tests/test_registro.py::test_cp02_campo_obligatorio_vacio_es_rechazado[confirmar_password-Debe confirmar la contrase\xf1a.] PASSED [ 81%]
+tests/test_registro.py::test_cp02_campos_solo_con_espacios_son_rechazados PASSED [ 84%]
+tests/test_registro.py::test_cp02_formulario_completamente_vacio PASSED  [ 86%]
+tests/test_registro.py::test_cp02_formulario_con_error_conserva_datos_pero_no_contrasena PASSED [ 89%]
+tests/test_registro.py::test_cp07_contrasenas_distintas_son_rechazadas PASSED [ 92%]
+tests/test_registro.py::test_cp08_contrasena_se_almacena_con_hash PASSED [ 94%]
+tests/test_registro.py::test_nombre_demasiado_largo_es_rechazado PASSED  [ 97%]
+tests/test_registro.py::test_contenido_html_es_escapado PASSED           [100%]
+
+=========================== short test summary info ===========================
+XFAIL tests/test_errores_conocidos.py::test_cp03_bug001_no_debe_permitir_correo_duplicado - BUG-001 (intencional v1.0): se permiten correos duplicados
+XFAIL tests/test_errores_conocidos.py::test_cp03_bug001_duplicado_con_mayusculas - BUG-001 (intencional v1.0): la comparación tampoco ignora mayúsculas
+XFAIL tests/test_errores_conocidos.py::test_cp04_bug002_no_debe_permitir_correo_invalido[correo-invalido] - BUG-002 (intencional v1.0): se aceptan correos con formato incorrecto
+XFAIL tests/test_errores_conocidos.py::test_cp04_bug002_no_debe_permitir_correo_invalido[usuario@] - BUG-002 (intencional v1.0): se aceptan correos con formato incorrecto
+XFAIL tests/test_errores_conocidos.py::test_cp04_bug002_no_debe_permitir_correo_invalido[@example.com] - BUG-002 (intencional v1.0): se aceptan correos con formato incorrecto
+XFAIL tests/test_errores_conocidos.py::test_cp04_bug002_no_debe_permitir_correo_invalido[usuario@dominio] - BUG-002 (intencional v1.0): se aceptan correos con formato incorrecto
+XFAIL tests/test_errores_conocidos.py::test_cp04_bug002_no_debe_permitir_correo_invalido[usuario example.com] - BUG-002 (intencional v1.0): se aceptan correos con formato incorrecto
+XFAIL tests/test_errores_conocidos.py::test_cp05_bug003_no_debe_permitir_contrasena_corta[1] - BUG-003 (intencional v1.0): se aceptan contraseñas demasiado cortas
+XFAIL tests/test_errores_conocidos.py::test_cp05_bug003_no_debe_permitir_contrasena_corta[abc] - BUG-003 (intencional v1.0): se aceptan contraseñas demasiado cortas
+XFAIL tests/test_errores_conocidos.py::test_cp05_bug003_no_debe_permitir_contrasena_corta[1234567] - BUG-003 (intencional v1.0): se aceptan contraseñas demasiado cortas
+======================= 28 passed, 10 xfailed in 5.00s ========================
