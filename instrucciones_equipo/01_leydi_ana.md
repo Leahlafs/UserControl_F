@@ -83,7 +83,7 @@ Revise:
 - [ ] Pestaña **Files changed**: solo contiene los archivos asignados a esa persona.
 - [ ] No incluye `.venv/`, `*.db`, `__pycache__/` ni credenciales.
 - [ ] El commit está hecho desde la cuenta del integrante.
-- [ ] El mensaje incluye la aclaración de autoría con IA.
+- [ ] El mensaje incluye la aclaración de autoría.
 
 Luego pulse **Merge pull request → Create a merge commit** (conserva el commit de cada
 integrante) y **Confirm merge**. Si hay algo que corregir, use **Review changes → Request
