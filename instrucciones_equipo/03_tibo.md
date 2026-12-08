@@ -58,7 +58,7 @@ Copy-Item "$ORIGEN\static\img" -Destination static\ -Recurse -Force
 git status
 git add static/css static/img
 git diff --cached --stat
-git commit -m "style: agregar hoja de estilos e identidad visual de UserControl" -m "Archivos generados con asistencia de IA (Claude). Aporte de Tibo: revisión del diseño visual y adaptable, verificación y publicación."
+git commit -m "style: agregar hoja de estilos e identidad visual de UserControl" -m Aporte de Tibo: revisión del diseño visual y adaptable, verificación y publicación."
 git push -u origin feature/diseno-ui
 ```
 
@@ -69,7 +69,6 @@ git push -u origin feature/diseno-ui
 ```
 style: agregar hoja de estilos e identidad visual de UserControl
 
-Archivos generados con asistencia de IA (Claude). Aporte de Tibo: revisión del diseño visual y adaptable, verificación y publicación.
 ```
 
 ## 5. Pull Request
@@ -84,8 +83,6 @@ Archivos generados con asistencia de IA (Claude). Aporte de Tibo: revisión del 
 - static/css/styles.css: identidad visual, componentes, animaciones y diseño adaptable.
 - static/img/: logotipo, favicon y sprite de iconos SVG.
 
-## Autoría
-Archivos generados con asistencia de IA. Mi aporte: revisión visual y de diseño adaptable.
 
 ## Verificación realizada
 - [ ] Revisé la paleta de colores y la identidad visual.
