@@ -2,7 +2,7 @@
 
 | Dato | Valor |
 |---|---|
-| Rol | Pruebas y validación (QA) |
+| Rol | Pruebas  |
 | Rama | `test/validacion` |
 | Tipo de contribución | Ejecución de pruebas, **recolección de evidencias propias** y registro de errores |
 
@@ -16,10 +16,6 @@ tests/test_registro.py
 tests/test_consulta.py
 tests/test_errores_conocidos.py
 pytest.ini
-docs/plan_pruebas.md
-docs/errores.md
-docs/evidencias/README.md
-docs/evidencias/<sus capturas y registros reales>
 ```
 
 ## 2. Ejecutar las pruebas y recopilar evidencias
@@ -97,7 +93,7 @@ Revise que `git diff --cached --stat` **no** incluya `__pycache__` ni `.pytest_c
 ```
 test: agregar pruebas automatizadas, plan de pruebas y registro de errores
 
-Pruebas y plantillas generadas con asistencia de IA (Claude). Aporte de Alonzo: ejecución de las pruebas, evidencias propias y registro de resultados.
+Aporte de Alonzo: ejecución de las pruebas, evidencias propias y registro de resultados.
 ```
 
 ## 5. Pull Request
@@ -114,8 +110,6 @@ Pruebas y plantillas generadas con asistencia de IA (Claude). Aporte de Alonzo: 
 - docs/errores.md con BUG-001, BUG-002 y BUG-003 verificados.
 - docs/evidencias/: capturas y salida de pytest tomadas por mí.
 
-## Autoría
-Pruebas y plantillas generadas con asistencia de IA. Mi aporte: ejecución, evidencias y registro de resultados.
 
 ## Resultado de la ejecución
 - Pytest: (copiar aquí la última línea real del resumen)
