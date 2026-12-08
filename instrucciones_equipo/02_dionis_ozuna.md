@@ -48,7 +48,7 @@ Copy-Item "$ORIGEN\docs\requisitos.md" -Destination docs\
 git status
 git add docs/requisitos.md
 git diff --cached --stat
-git commit -m "docs: agregar especificación de requisitos v1.0" -m "Archivos generados con asistencia de IA (Claude). Aporte de Dionis Ozuna: revisión, validación y publicación de los requisitos."
+git commit -m "docs: agregar especificación de requisitos v1.0" -m Aporte de Dionis Ozuna: revisión, validación y publicación de los requisitos."
 git push -u origin docs/requisitos
 ```
 
@@ -58,8 +58,7 @@ git push -u origin docs/requisitos
 
 ```
 docs: agregar especificación de requisitos v1.0
-
-Archivos generados con asistencia de IA (Claude). Aporte de Dionis Ozuna: revisión, validación y publicación de los requisitos.
+Aporte de Dionis Ozuna: revisión, validación y publicación de los requisitos.
 ```
 
 ## 5. Pull Request
@@ -74,7 +73,7 @@ Archivos generados con asistencia de IA (Claude). Aporte de Dionis Ozuna: revisi
 - docs/requisitos.md: requisitos funcionales y no funcionales de la v1.0, errores intencionales, requisitos planificados para la v2.0 y trazabilidad con las pruebas.
 
 ## Autoría
-Documento generado con asistencia de IA. Mi aporte: revisión y validación contra la aplicación en ejecución.
+Mi aporte: revisión y validación contra la aplicación en ejecución.
 
 ## Verificación realizada
 - [ ] Revisé RF-01 a RF-10 en la aplicación.
