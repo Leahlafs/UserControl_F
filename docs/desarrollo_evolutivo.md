@@ -1,6 +1,6 @@
 # Desarrollo evolutivo · UserControl
 
-> Documento redactado con asistencia de IA. Publicado y revisado por Omar Durán
+>  Publicado y revisado por Dionis Ozuna y Omar Durán.
 > (rama `docs/documentacion`).
 
 ## 1. El método evolutivo
