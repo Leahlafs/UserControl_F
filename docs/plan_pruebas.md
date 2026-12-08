@@ -8,8 +8,7 @@
 | Entorno | Local, Windows, `http://127.0.0.1:5000` |
 | Datos | Exclusivamente ficticios (dominio `example.com`) |
 
-> Plan y pruebas automatizadas redactados con asistencia de IA. **Los resultados obtenidos
-> y las evidencias los produce Alonzo** al ejecutar las pruebas. Las columnas "Resultado
+> **Los resultados obtenidos y las evidencias los produce Alonzo** al ejecutar las pruebas. Las columnas "Resultado
 > obtenido" y "Estado" quedan vacías a propósito: no se completan con datos inventados.
 
 ---
