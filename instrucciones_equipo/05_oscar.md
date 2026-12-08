@@ -73,7 +73,7 @@ No agregue `usercontrol.db` (el `.gitignore` lo excluye).
 ```
 feat(backend): agregar aplicación Flask y capa de datos SQLite
 
-Archivos generados con asistencia de IA (Claude). Aporte de Oscar: revisión de la lógica del servidor y la base de datos, verificación y publicación.
+Aporte de Oscar: revisión de la lógica del servidor y la base de datos, verificación y publicación.
 ```
 
 ## 5. Pull Request
@@ -88,8 +88,6 @@ Archivos generados con asistencia de IA (Claude). Aporte de Oscar: revisión de 
 - app.py: aplicación Flask, rutas, validación de registro, hash de contraseñas y API JSON.
 - database.py: esquema SQLite, inicialización automática, consultas, estadísticas y datos ficticios.
 
-## Autoría
-Archivos generados con asistencia de IA. Mi aporte: revisión del backend y la base de datos.
 
 ## Verificación realizada
 - [ ] Pruebas automatizadas sin fallos (10 xfailed esperados).
