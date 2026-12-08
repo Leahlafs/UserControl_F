@@ -1,0 +1,99 @@
+{% from "macros.html" import icon %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="UserControl - Sistema web de registro de usuarios. Práctica final UFHEC.">
+  <title>{% block titulo %}Inicio{% endblock %} · {{ app_nombre }}</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <div class="layout">
+    <!-- ===================== MENÚ LATERAL ===================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Menú principal">
+      <div class="sidebar__brand">
+        <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="" class="sidebar__logo" width="40" height="40">
+        <div>
+          <span class="sidebar__name">{{ app_nombre }}</span>
+          <span class="sidebar__tagline">Gestión de usuarios</span>
+        </div>
+        <button class="sidebar__close" type="button" data-sidebar-close aria-label="Cerrar menú">{{ icon("x") }}</button>
+      </div>
+
+      <nav class="sidebar__nav">
+        <p class="sidebar__section">Principal</p>
+        <a href="{{ url_for('dashboard') }}" class="nav-link {% if pagina == 'dashboard' %}is-active{% endif %}" {% if pagina == 'dashboard' %}aria-current="page"{% endif %}>
+          {{ icon("dashboard") }}<span>Dashboard</span>
+        </a>
+        <a href="{{ url_for('registro') }}" class="nav-link {% if pagina == 'registro' %}is-active{% endif %}" {% if pagina == 'registro' %}aria-current="page"{% endif %}>
+          {{ icon("user-plus") }}<span>Registrar usuario</span>
+        </a>
+        <a href="{{ url_for('usuarios') }}" class="nav-link {% if pagina == 'usuarios' %}is-active{% endif %}" {% if pagina == 'usuarios' %}aria-current="page"{% endif %}>
+          {{ icon("users") }}<span>Usuarios</span>
+          <span class="nav-link__badge" data-stat="total">{{ total_usuarios_global }}</span>
+        </a>
+
+        <p class="sidebar__section">Proyecto</p>
+        <a href="{{ url_for('acerca') }}" class="nav-link {% if pagina == 'acerca' %}is-active{% endif %}" {% if pagina == 'acerca' %}aria-current="page"{% endif %}>
+          {{ icon("graduation") }}<span>Acerca del proyecto</span>
+        </a>
+      </nav>
+
+      <div class="sidebar__academic">
+        <div class="sidebar__academic-icon">{{ icon("graduation") }}</div>
+        <p class="sidebar__academic-title">{{ academico.siglas }}</p>
+        <p class="sidebar__academic-text">{{ academico.actividad }} · {{ academico.tema }}</p>
+        <span class="chip chip--version">v{{ app_version }}</span>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" data-sidebar-close hidden></div>
+
+    <!-- ===================== CONTENIDO ===================== -->
+    <div class="main">
+      <header class="topbar">
+        <button class="topbar__menu" type="button" data-sidebar-open aria-label="Abrir menú" aria-controls="sidebar">{{ icon("menu") }}</button>
+        <div class="topbar__title">
+          <p class="topbar__breadcrumb">{{ app_nombre }} / {% block migas %}Inicio{% endblock %}</p>
+          <h1>{% block encabezado %}Dashboard{% endblock %}</h1>
+        </div>
+        <div class="topbar__meta">
+          <span class="chip chip--env">{{ icon("database") }} Entorno local</span>
+          <span class="chip chip--version">v{{ app_version }}</span>
+        </div>
+      </header>
+
+      <div class="flash-stack" aria-live="polite">
+        {% with mensajes = get_flashed_messages(with_categories=true) %}
+          {% for categoria, mensaje in mensajes %}
+            <div class="flash flash--{{ categoria }}" role="status" data-flash>
+              {{ icon("check" if categoria == "success" else "alert") }}
+              <span>{{ mensaje }}</span>
+              <button type="button" class="flash__close" data-flash-close aria-label="Cerrar mensaje">{{ icon("x") }}</button>
+            </div>
+          {% endfor %}
+        {% endwith %}
+      </div>
+
+      <main id="contenido" class="content">
+        {% block contenido %}{% endblock %}
+      </main>
+
+      <footer class="footer">
+        <p>
+          <strong>{{ app_nombre }}</strong> v{{ app_version }} ·
+          {{ academico.universidad }} ({{ academico.siglas }}) ·
+          {{ academico.actividad }} de {{ academico.tema }}
+        </p>
+        <p class="footer__note">Proyecto académico. Utilice únicamente datos ficticios en un entorno local.</p>
+      </footer>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
