@@ -45,22 +45,18 @@ Copy-Item "$ORIGEN\instrucciones_equipo" -Destination . -Recurse
 git status
 git add requirements.txt .gitignore .gitattributes iniciar.bat CHANGELOG.md instrucciones_equipo
 git diff --cached --stat
-git commit -m "chore: configuración inicial del proyecto UserControl v1.0" -m "Archivos generados con asistencia de IA (Claude). Aporte de Leydi Ana: definición del encargo, revisión, verificación y publicación."
+git commit -m "chore: configuración inicial del proyecto UserControl v1.0" -m definición del encargo, revisión, verificación y publicación."
 
 # 5) Publicar
 git push -u origin main
 ```
 
-> Si `.gitattributes` no aparece al copiar, active *Ver → Elementos ocultos* en el Explorador
-> o use exactamente el comando anterior (PowerShell sí copia archivos que empiezan por punto).
-
 ## 4. Mensaje de commit
 
 ```
 chore: configuración inicial del proyecto UserControl v1.0
-
-Archivos generados con asistencia de IA (Claude). Aporte de Leydi Ana: definición del encargo, revisión, verificación y publicación.
 ```
+
 
 ## 5. Pull Request
 
