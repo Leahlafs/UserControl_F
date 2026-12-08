@@ -63,7 +63,7 @@ Copy-Item "$ORIGEN\static\js" -Destination static\ -Recurse -Force
 git status
 git add templates static/js
 git diff --cached --stat
-git commit -m "feat(frontend): agregar plantillas HTML y comportamiento JavaScript" -m "Archivos generados con asistencia de IA (Claude). Aporte de Odalis: revisión de la interfaz y su comportamiento, verificación y publicación."
+git commit -m "feat(frontend): agregar plantillas HTML y comportamiento JavaScript" -m Aporte de Odalis: revisión de la interfaz y su comportamiento, verificación y publicación."
 git push -u origin feature/frontend
 ```
 
@@ -74,7 +74,7 @@ git push -u origin feature/frontend
 ```
 feat(frontend): agregar plantillas HTML y comportamiento JavaScript
 
-Archivos generados con asistencia de IA (Claude). Aporte de Odalis: revisión de la interfaz y su comportamiento, verificación y publicación.
+Aporte de Odalis: revisión de la interfaz y su comportamiento, verificación y publicación.
 ```
 
 ## 5. Pull Request
@@ -89,8 +89,6 @@ Archivos generados con asistencia de IA (Claude). Aporte de Odalis: revisión de
 - templates/: layout con menú lateral, dashboard, registro, listado, acerca y 404.
 - static/js/main.js: menú móvil, mensajes, contadores, validación en cliente y utilidades del formulario.
 
-## Autoría
-Archivos generados con asistencia de IA. Mi aporte: revisión de la interfaz y del comportamiento en el navegador.
 
 ## Verificación realizada
 - [ ] Navegación y páginas.
