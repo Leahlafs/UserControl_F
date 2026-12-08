@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon, avatar %}
+
+{% block titulo %}Acerca del proyecto{% endblock %}
+{% block migas %}Proyecto / Acerca{% endblock %}
+{% block encabezado %}Acerca del proyecto{% endblock %}
+
+{% block contenido %}
+<section class="hero hero--compact animate-in">
+  <div class="hero__body">
+    <span class="hero__eyebrow">{{ icon("graduation") }} {{ academico.siglas }}</span>
+    <h2 class="hero__title">{{ academico.universidad }}</h2>
+    <p class="hero__text">{{ academico.actividad }} · {{ academico.asignatura }} · {{ academico.tema }}</p>
+  </div>
+</section>
+
+<section class="grid-2">
+  <article class="card animate-in" style="--delay: .05s">
+    <header class="card__header">
+      <div>
+        <h3 class="card__title">Equipo de trabajo</h3>
+        <p class="card__subtitle">Líder del proyecto: {{ academico.lider }}</p>
+      </div>
+    </header>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>Integrante</th><th>Rol</th><th class="hide-sm">Rama</th></tr></thead>
+        <tbody>
+          {% for m in academico.equipo %}
+            <tr>
+              <td><div class="user-cell">{{ avatar(m.nombre) }}<span class="user-cell__name">{{ m.nombre }}</span></div></td>
+              <td>{{ m.rol }}</td>
+              <td class="hide-sm"><code class="branch">{{ icon("branch") }} {{ m.rama }}</code></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <article class="card animate-in" style="--delay: .1s">
+    <header class="card__header">
+      <div>
+        <h3 class="card__title">Desarrollo evolutivo</h3>
+        <p class="card__subtitle">El sistema crece en versiones incrementales</p>
+      </div>
+    </header>
+    <ol class="timeline">
+      <li class="timeline__item is-current">
+        <span class="timeline__dot"></span>
+        <div>
+          <p class="timeline__title">Versión 1.0 <span class="badge badge--info">Actual</span></p>
+          <p class="timeline__text">Dashboard, registro y listado de usuarios, contador, validación de campos obligatorios y contraseñas con hash. Incluye 3 errores intencionales para pruebas académicas.</p>
+        </div>
+      </li>
+      <li class="timeline__item">
+        <span class="timeline__dot"></span>
+        <div>
+          <p class="timeline__title">Versión 2.0 <span class="badge badge--muted">Planificada</span></p>
+          <p class="timeline__text">Corrección de errores, inicio y cierre de sesión, edición, eliminación y búsqueda de usuarios, roles y permisos, activación y desactivación de cuentas.</p>
+        </div>
+      </li>
+    </ol>
+
+    <h4 class="card__title card__title--sm">Tecnologías</h4>
+    <div class="tags">
+      <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">SQLite</span>
+      <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span>
+      <span class="tag">Pytest</span><span class="tag">Git y GitHub</span>
+    </div>
+  </article>
+</section>
+
+<section class="card card--note animate-in" style="--delay: .15s">
+  <div class="card__icon card__icon--soft">{{ icon("info") }}</div>
+  <div>
+    <h3 class="card__title">Autoría y contribuciones</h3>
+    <p class="card__text">
+      El código fuente de esta versión fue generado con asistencia de inteligencia artificial.
+      Las contribuciones de los integrantes corresponden a revisión, integración, pruebas,
+      documentación y publicación en el repositorio, según se detalla en
+      <code>docs/autoria_y_contribuciones.md</code>.
+    </p>
+  </div>
+</section>
+{% endblock %}

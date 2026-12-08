@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon, avatar %}
+
+{% block titulo %}Usuarios{% endblock %}
+{% block migas %}Usuarios / Listado{% endblock %}
+{% block encabezado %}Usuarios registrados{% endblock %}
+
+{% block contenido %}
+<section class="card animate-in">
+  <header class="card__header card__header--wrap">
+    <div>
+      <h2 class="card__title">Listado de usuarios</h2>
+      <p class="card__subtitle">
+        Total: <strong data-stat="total">{{ usuarios|length }}</strong> usuario(s) registrado(s)
+      </p>
+    </div>
+    <a href="{{ url_for('registro') }}" class="btn btn--primary">{{ icon("user-plus") }} Nuevo usuario</a>
+  </header>
+
+  {% if usuarios %}
+    <div class="table-wrap">
+      <table class="table table--hover" id="tabla-usuarios">
+        <thead>
+          <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Usuario</th>
+            <th scope="col">Correo electrónico</th>
+            <th scope="col" class="hide-sm">Teléfono</th>
+            <th scope="col" class="hide-md">Contraseña</th>
+            <th scope="col" class="hide-sm">Fecha de registro</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for u in usuarios %}
+            <tr style="--row: {{ loop.index0 }}">
+              <td class="muted">#{{ u.id }}</td>
+              <td><div class="user-cell">{{ avatar(u.nombre) }}<span class="user-cell__name">{{ u.nombre }}</span></div></td>
+              <td class="mono-soft">{{ u.correo }}</td>
+              <td class="hide-sm">{% if u.telefono %}{{ u.telefono }}{% else %}<span class="muted">—</span>{% endif %}</td>
+              <td class="hide-md">
+                <span class="badge badge--success" title="Hash almacenado: {{ u.password_hash[:24] }}…">
+                  {{ icon("lock") }} Protegida
+                </span>
+                <code class="hash-preview">{{ u.password_hash.split('$')[0] }}</code>
+              </td>
+              <td class="hide-sm muted">{{ u.fecha_registro }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty">
+      <div class="empty__icon">{{ icon("users") }}</div>
+      <p class="empty__title">No hay usuarios registrados</p>
+      <p class="empty__text">Los usuarios que registre aparecerán en esta tabla.</p>
+      <a href="{{ url_for('registro') }}" class="btn btn--primary">{{ icon("user-plus") }} Registrar el primer usuario</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

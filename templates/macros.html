@@ -1,0 +1,17 @@
+{#- Macros reutilizables de UserControl -#}
+
+{% macro icon(nombre, clase="") -%}
+<svg class="icon {{ clase }}" aria-hidden="true" focusable="false"><use href="{{ url_for('static', filename='img/iconos.svg') }}#i-{{ nombre }}"></use></svg>
+{%- endmacro %}
+
+{% macro avatar(nombre, clase="") -%}
+{%- set partes = (nombre or "?").replace("(", " ").replace(")", " ").replace("<", " ").split() or ["?"] -%}
+{%- set iniciales = (partes[0][:1] ~ (partes[1][:1] if partes|length > 1 else "")) | upper -%}
+<span class="avatar {{ clase }}" data-seed="{{ nombre|length }}" aria-hidden="true">{{ iniciales }}</span>
+{%- endmacro %}
+
+{% macro campo_error(errores, campo) -%}
+<p class="field-error" data-error-for="{{ campo }}" {% if not errores.get(campo) %}hidden{% endif %}>
+  {{ icon("alert") }}<span>{{ errores.get(campo, "") }}</span>
+</p>
+{%- endmacro %}

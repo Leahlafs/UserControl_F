@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon %}
+
+{% block titulo %}Página no encontrada{% endblock %}
+{% block migas %}Error 404{% endblock %}
+{% block encabezado %}Página no encontrada{% endblock %}
+
+{% block contenido %}
+<section class="card empty empty--page animate-in">
+  <div class="empty__icon">{{ icon("alert") }}</div>
+  <p class="empty__code">404</p>
+  <p class="empty__title">La página solicitada no existe</p>
+  <p class="empty__text">Verifique la dirección o regrese al panel principal.</p>
+  <a href="{{ url_for('dashboard') }}" class="btn btn--primary">{{ icon("home") }} Ir al dashboard</a>
+</section>
+{% endblock %}
