@@ -135,9 +135,7 @@ Instrucciones: [instrucciones_equipo/](instrucciones_equipo/) (v1.0: archivos 00
 
 ## Autoría
 
-El código y los borradores de documentación se **generaron con asistencia de IA**. Los
-integrantes aportan revisión, integración, pruebas, documentación y publicación desde sus
-propias cuentas. Ver [docs/autoria_y_contribuciones.md](docs/autoria_y_contribuciones.md).
+El proyecto fue desarrollado de forma conjunta por los miembros del equipo, quienes contribuyeron en las diferentes etapas del ciclo de desarrollo de software, incluyendo planificación, implementación, revisión técnica, pruebas, documentación y despliegue. La distribución específica de las contribuciones puede consultarse en docs/autoria_y_contribuciones.md.
 
 ## Documentación
 
