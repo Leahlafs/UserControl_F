@@ -7,7 +7,7 @@
 | Versión que los corrige | 2.0.0 |
 
 > Los tres errores fueron **intencionales** en la versión 1.0, con fines académicos, y se
-> corrigieron en la versión 2.0. Las descripciones se redactaron con asistencia de IA. Los
+> corrigieron en la versión 2.0. Los
 > campos *Detectado por*, *Fecha de verificación*, *Verificado por* y *Evidencia* los
 > completa Alonzo con sus propias pruebas.
 
