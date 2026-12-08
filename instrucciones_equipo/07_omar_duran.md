@@ -3,8 +3,8 @@
 | Dato | Valor |
 |---|---|
 | Rol | Documentación |
-| Rama | `docs/documentacion` |
-| Tipo de contribución | Revisión, ajuste y publicación de la documentación académica |
+| Rama | `documentacion` |
+| Tipo de contribución | publicación de la documentación académica |
 
 Lea antes `00_GUIA_GENERAL.md` (preparación, clonado y Pull Request).
 
@@ -12,9 +12,7 @@ Lea antes `00_GUIA_GENERAL.md` (preparación, clonado y Pull Request).
 
 ```
 README.md
-docs/arquitectura.md
-docs/desarrollo_evolutivo.md
-docs/autoria_y_contribuciones.md
+
 ```
 
 ## 2. Revisar y verificar sus archivos
@@ -53,7 +51,7 @@ Copy-Item "$ORIGEN\docs\arquitectura.md", "$ORIGEN\docs\desarrollo_evolutivo.md"
 git status
 git add README.md docs/arquitectura.md docs/desarrollo_evolutivo.md docs/autoria_y_contribuciones.md
 git diff --cached --stat
-git commit -m "docs: agregar README y documentación académica" -m "Documentos generados con asistencia de IA (Claude). Aporte de Omar Durán: revisión, ajuste y publicación de la documentación."
+git commit -m "docs: agregar README  -m "Aporte de Omar Durán: revisión, ajuste y publicación de la documentación."
 git push -u origin docs/documentacion
 ```
 
@@ -64,7 +62,7 @@ git push -u origin docs/documentacion
 ```
 docs: agregar README y documentación académica
 
-Documentos generados con asistencia de IA (Claude). Aporte de Omar Durán: revisión, ajuste y publicación de la documentación.
+
 ```
 
 ## 5. Pull Request
@@ -80,9 +78,6 @@ Documentos generados con asistencia de IA (Claude). Aporte de Omar Durán: revis
 - docs/arquitectura.md: capas, rutas, modelo de datos y seguridad.
 - docs/desarrollo_evolutivo.md: método evolutivo, iteraciones y plan de la v2.0.
 - docs/autoria_y_contribuciones.md: distinción entre código generado con IA y aportes del equipo.
-
-## Autoría
-Documentos generados con asistencia de IA. Mi aporte: revisión, verificación contra el código y publicación.
 
 ## Verificación realizada
 - [ ] Seguí el README y la aplicación funcionó.
